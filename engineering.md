@@ -30,8 +30,8 @@ typecheck: npm run check
 lint: npm run check
 test: npm test
 test_single: node --test <file>
-test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/*.test.mjs
-coverage_output: coverage/lcov.info
+test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=/tmp/ai-work/lcov.info tests/*.test.mjs
+coverage_output: /tmp/ai-work/lcov.info
 ```
 
 ```autopilot
