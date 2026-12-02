@@ -17,7 +17,7 @@ node_version: 24
 ```
 
 - Source code lives in: `apps/`
-- Tests live in: `tests/` and/or colocated `*.test.*`
+- Tests live in: `tests/*.test.*` (flat `tests/` directory)
 - Repository agent rules: honor architectural/documentation rules in root `AGENTS.md` (never modify `AGENTS.md`).
 
 ---
@@ -46,7 +46,7 @@ coverage_exclude:
 ## 3. Test File Conventions & Gate 1 (Test-Files-Only) Regex
 
 ```autopilot
-test_file_regex: (^|/)(__tests__/.*|tests?/.+|.+\.(test|spec))\.[cm]?[jt]sx?$
+test_file_regex: ^tests?/[^/]+\.(test|spec)\.[cm]?[jt]sx?$
 ```
 
 - Follow existing assertion and fixture conventions in the repository.
