@@ -17,7 +17,7 @@ node_version: 24
 ```
 
 - Source code lives in: `apps/`
-- Tests live in: `tests/*.test.*` (flat `tests/` directory)
+- Tests live in: `tests/*.test.mjs` (flat `tests/` directory)
 - Repository agent rules: honor architectural/documentation rules in root `AGENTS.md` (never modify `AGENTS.md`).
 
 ---
@@ -30,8 +30,8 @@ typecheck: npm run check
 lint: npm run check
 test: npm test
 test_single: node --test <file>
-test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=/tmp/ai-work/lcov.info tests/*.test.mjs
-coverage_output: /tmp/ai-work/lcov.info
+test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=/tmp/ai-work/cov-out/lcov.info tests/*.test.mjs
+coverage_output: /tmp/ai-work/cov-out/lcov.info
 ```
 
 ```autopilot
@@ -46,7 +46,7 @@ coverage_exclude:
 ## 3. Test File Conventions & Gate 1 (Test-Files-Only) Regex
 
 ```autopilot
-test_file_regex: ^tests?/[^/]+\.(test|spec)\.[cm]?[jt]sx?$
+test_file_regex: ^tests/[^/]+\.test\.mjs$
 ```
 
 - Follow existing assertion and fixture conventions in the repository.
