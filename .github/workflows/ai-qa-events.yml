@@ -5,7 +5,7 @@ name: AI QA (events)
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, ready_for_review]
   issues:
     types: [labeled]
 
@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer1-pr-review.yml@455e883cc3792fb505cbbf69bc12e5e6800904f3 # v0.2.5
+    uses: n3dypop/repo-autopilot/.github/workflows/layer1-pr-review.yml@a164f38066e73e8fbe365b831dfcbb470b17fa1c # v0.2.6
     with:
       repo_tier: 'A'
       runtime: 'node'
@@ -47,7 +47,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer4-label-fix.yml@455e883cc3792fb505cbbf69bc12e5e6800904f3 # v0.2.5
+    uses: n3dypop/repo-autopilot/.github/workflows/layer4-label-fix.yml@a164f38066e73e8fbe365b831dfcbb470b17fa1c # v0.2.6
     with:
       repo_tier: 'A'
       runtime: 'node'
@@ -70,7 +70,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer5-prototype.yml@455e883cc3792fb505cbbf69bc12e5e6800904f3 # v0.2.5
+    uses: n3dypop/repo-autopilot/.github/workflows/layer5-prototype.yml@a164f38066e73e8fbe365b831dfcbb470b17fa1c # v0.2.6
     with:
       repo_tier: 'A'
       runtime: 'node'
